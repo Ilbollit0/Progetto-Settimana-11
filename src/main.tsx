@@ -8,15 +8,18 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './styles/app.css';
 import { store } from './store/store';
+import ThemeProvider from './theme/ThemeProvider';
 import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
 		{/* Provider: tutti i componenti leggono lo store con useAppSelector */}
 		<Provider store={store}>
-			<BrowserRouter>
-				<App />
-			</BrowserRouter>
+			<ThemeProvider>
+				<BrowserRouter>
+					<App />
+				</BrowserRouter>
+			</ThemeProvider>
 		</Provider>
 	</StrictMode>,
 );
