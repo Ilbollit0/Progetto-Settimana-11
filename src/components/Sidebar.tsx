@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router';
 import Collapse from 'react-bootstrap/Collapse';
 import SearchForm from './SearchForm';
 import { useAppSelector } from '../store/hooks';
+import { selectLikedCount } from '../store/likedSlice';
 
 // Sidebar della Build Week 2: sotto i 936px è una barra con logo e hamburger,
 // e il menu (pagine e ricerca) si apre con il Collapse di React Bootstrap
@@ -13,6 +14,8 @@ function Sidebar() {
 	// "Risultati di ricerca" riapre l'ultima ricerca fatta
 	const lastQuery = useAppSelector((state) => state.songs.search.query);
 	const searchLink = lastQuery ? `/search?q=${encodeURIComponent(lastQuery)}` : '/search';
+	// Badge accanto a "Preferiti": quanti brani ci sono
+	const likedCount = useAppSelector(selectLikedCount);
 
 	return (
 		<aside className='sidebar' aria-label='Menu principale'>
@@ -57,6 +60,11 @@ function Sidebar() {
 								<i className='fa-solid fa-heart' aria-hidden='true'></i>
 							</span>
 							<span>Preferiti</span>
+							{likedCount > 0 && (
+								<span className='sidebar-count' aria-label={`${likedCount} preferiti`}>
+									{likedCount}
+								</span>
+							)}
 						</NavLink>
 					</nav>
 
