@@ -72,7 +72,7 @@ function SearchResults() {
 					</div>
 					<div className='grid'>
 						{songs.map((track) => (
-							<TrackCard key={track.id} track={track} />
+							<TrackCard key={track.id} track={track} queue={songs} />
 						))}
 					</div>
 				</>

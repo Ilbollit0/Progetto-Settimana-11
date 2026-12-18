@@ -30,7 +30,7 @@ function HomeRow({ section }: HomeRowProps) {
 			<Row className='g-3'>
 				{songs.map((track) => (
 					<Col key={track.id} xs={6} md={4} lg={3}>
-						<TrackCard track={track} />
+						<TrackCard track={track} queue={songs} />
 					</Col>
 				))}
 			</Row>

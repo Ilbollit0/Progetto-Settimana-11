@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import TrackRow from './TrackRow';
+import PlayAllButton from './PlayAllButton';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { clearLiked, selectLiked, selectLikedDuration } from '../store/likedSlice';
 import { countTracks, formatTotal } from '../modules/format';
@@ -32,6 +33,7 @@ function Favourites() {
 				{countTracks(liked.length)} · {formatTotal(totalDuration)}
 			</p>
 			<div className='hero-actions'>
+				<PlayAllButton tracks={liked} label='Riproduci tutti' />
 				<button type='button' className='btn-epi btn-epi-ghost' onClick={() => dispatch(clearLiked())}>
 					<i className='fa-solid fa-trash-can' aria-hidden='true'></i>
 					<span className='btn-text'>Svuota</span>
@@ -39,7 +41,7 @@ function Favourites() {
 			</div>
 			<div className='tracklist'>
 				{liked.map((track, index) => (
-					<TrackRow key={track.id} track={track} index={index} />
+					<TrackRow key={track.id} track={track} index={index} queue={liked} />
 				))}
 			</div>
 		</section>

@@ -22,6 +22,28 @@ export type Track = {
 // Stato di una chiamata all'API, uguale per sezioni della Home e ricerca
 export type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
 
+// Album come lo usa l'app (pagina Album)
+export type Album = {
+	id: number;
+	title: string;
+	cover: string;
+	// "2011-09-26"
+	releaseDate: string;
+	artist: { id: number; name: string };
+	tracks: Track[];
+};
+
+// Album nella risposta di Deezer (/album/:id): solo i campi che leggiamo
+export type DeezerAlbum = {
+	id: number;
+	title: string;
+	cover_medium?: string;
+	cover_big?: string;
+	release_date?: string;
+	artist: { id: number; name: string; picture_xl?: string };
+	tracks?: { data: DeezerTrack[] };
+};
+
 // Brano nella risposta di Deezer (/search): solo i campi che leggiamo
 export type DeezerTrack = {
 	id: number;
