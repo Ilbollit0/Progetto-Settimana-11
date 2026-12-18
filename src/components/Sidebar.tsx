@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import Collapse from 'react-bootstrap/Collapse';
 import SearchForm from './SearchForm';
+import { useAppSelector } from '../store/hooks';
 
 // Sidebar della Build Week 2: sotto i 936px è una barra con logo e hamburger,
 // e il menu (pagine e ricerca) si apre con il Collapse di React Bootstrap
@@ -9,6 +10,9 @@ function Sidebar() {
 	const [menuOpen, setMenuOpen] = useState(false);
 	// Su telefono, scelta una pagina, il menu si chiude da solo
 	const closeMenu = () => setMenuOpen(false);
+	// "Risultati di ricerca" riapre l'ultima ricerca fatta
+	const lastQuery = useAppSelector((state) => state.songs.search.query);
+	const searchLink = lastQuery ? `/search?q=${encodeURIComponent(lastQuery)}` : '/search';
 
 	return (
 		<aside className='sidebar' aria-label='Menu principale'>
@@ -42,7 +46,7 @@ function Sidebar() {
 							</span>
 							<span>Home</span>
 						</NavLink>
-						<NavLink to='/search' onClick={closeMenu}>
+						<NavLink to={searchLink} onClick={closeMenu}>
 							<span className='ico'>
 								<i className='fa-solid fa-magnifying-glass' aria-hidden='true'></i>
 							</span>
